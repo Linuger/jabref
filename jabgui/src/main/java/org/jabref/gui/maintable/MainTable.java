@@ -471,6 +471,39 @@ public class MainTable extends TableView<BibEntryTableViewModel> {
         scrollTo(0);
     }
 
+    // [impl->req~maintable.center-selected~entry~1]
+    public void centerSelectedEntry() {
+        int selectedIndex = getSelectionModel().getSelectedIndex();
+        if (selectedIndex < 0) {
+            return;
+        }
+        if (!(getSkin() instanceof MainTableSkin skin)) {
+            scrollTo(selectedIndex);
+            return;
+        }
+        VirtualFlow<?> flow = skin.getFlow();
+        IndexedCell<?> first = flow.getFirstVisibleCell();
+        IndexedCell<?> last = flow.getLastVisibleCell();
+        if (first == null || last == null || first.getIndex() < 0) {
+            scrollTo(selectedIndex);
+            return;
+        }
+
+        int visibleRows = Math.max(1, last.getIndex() - first.getIndex());
+        int rowCount = getItems().size();
+        int top = centeredTopIndex(selectedIndex, visibleRows, rowCount);
+        if (top >= rowCount - visibleRows) {
+            flow.setPosition(1.0);
+        } else {
+            flow.scrollToTop(top);
+        }
+    }
+
+    static int centeredTopIndex(int selectedIndex, int visibleRows, int rowCount) {
+        int lastPossibleTop = Math.max(0, rowCount - visibleRows);
+        return Math.clamp(selectedIndex - visibleRows / 2, 0, lastPossibleTop);
+    }
+
     private void clearAndSelectLast() {
         getSelectionModel().clearSelection();
         getSelectionModel().selectLast();

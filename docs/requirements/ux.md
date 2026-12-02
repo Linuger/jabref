@@ -42,6 +42,16 @@ Rationale: Retaining focus enables immediate keyboard interaction (such as Ctrl+
 
 Needs: impl
 
+## Main table must center selected entry on request
+`req~maintable.center~selected~entry~1`
+
+An action scrolls the main table to display the selected entry in the center of the visible rows.
+Near the start and end of the table, the entry is displayed as close as posible to the center of the visible rows.
+
+See: [#16658](https://github.com/JabRef/jabref/issues/16658).
+
+Needs: impl
+
 ## Main table column headers must display user-friendly titles
 `req~maintable.column-headers.user-friendly~1`
 

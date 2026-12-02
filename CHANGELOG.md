@@ -11,6 +11,8 @@ Note that this project **does not** adhere to [Semantic Versioning](https://semv
 
 ### Added
 
+- We added a View menu entry and shortcut to center selected entry in main table. [#16658](https://github.com/JabRef/jabref/issues/16658)
+
 ### Changed
 
 ### Fixed
